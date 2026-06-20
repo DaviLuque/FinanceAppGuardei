@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardei</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="logo.png" alt="Guardei" style="height: 40px; width: auto;">
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Fechar menu">&#10005;</button>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="transactions">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <line x1="9" y1="12" x2="15" y2="12" />
+          <line x1="9" y1="16" x2="12" y2="16" />
+        </svg>
+        Transações
+      </a>
+      <a href="#" class="nav-item" data-page="goals">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </svg>
+        Metas
+      </a>
+      <a href="#" class="nav-item" data-page="add-transaction">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg>
+        Nova Transação
+      </a>
+      <a href="#" class="nav-item" data-page="add-goal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+        </svg>
+        Nova Meta
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+        </svg>
+        Configurações
+      </a>
+    </nav>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <span class="date-badge" id="dateBadge"></span>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="summary-grid">
+          <div class="summary-card income">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5" />
+                <polyline points="5 12 12 5 19 12" />
+              </svg>
+            </div>
+            <div>
+              <p class="card-label">Receitas</p>
+              <p class="card-value" id="totalReceitas">R$ --</p>
+            </div>
+          </div>
+          <div class="summary-card expense">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </div>
+            <div>
+              <p class="card-label">Despesas</p>
+              <p class="card-value" id="totalDespesas">R$ --</p>
+            </div>
+          </div>
+          <div class="summary-card balance">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+              </svg>
+            </div>
+            <div>
+              <p class="card-label">Saldo</p>
+              <p class="card-value" id="saldo">R$ --</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Últimas transações</h2>
+          <a href="#" class="link-btn" data-page="transactions">Ver todas</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Tipo</th>
+                <th>Data</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTransactions">
+              <tr>
+                <td colspan="4" class="loading-row">Carregando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-header" style="margin-top:2rem">
+          <h2>Metas ativas</h2>
+          <a href="#" class="link-btn" data-page="goals">Ver todas</a>
+        </div>
+        <div class="goals-preview" id="dashboardGoals">
+          <p class="empty-msg">Carregando...</p>
+        </div>
+
+      </section>
+
+      <!-- TRANSAÇÕES -->
+      <section class="page" id="page-transactions">
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Buscar transação..." class="search-input">
+          <select id="filterTipo" class="filter-select">
+            <option value="">Todos os tipos</option>
+            <option value="income">Receitas</option>
+            <option value="expense">Despesas</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Tipo</th>
+                <th>Data</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsTable">
+              <tr>
+                <td colspan="5" class="loading-row">Carregando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- METAS -->
+      <section class="page" id="page-goals">
+        <div class="goals-grid" id="goalsGrid">
+          <p class="empty-msg">Carregando...</p>
+        </div>
+      </section>
+
+      <!-- NOVA TRANSAÇÃO -->
+      <section class="page" id="page-add-transaction">
+        <div class="form-card">
+          <h2 class="form-title">Nova Transação</h2>
+          <form id="transactionForm" class="form">
+            <div class="form-group">
+              <label>Descrição</label>
+              <input type="text" id="descricao" placeholder="Ex: Conta de luz" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Valor (R$)</label>
+                <input type="number" id="valor" placeholder="0,00" step="0.01" min="0.01" required>
+              </div>
+              <div class="form-group">
+                <label>Tipo</label>
+                <select id="tipo" required>
+                  <option value="">Selecione</option>
+                  <option value="income">Receita</option>
+                  <option value="expense">Despesa</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Categoria</label>
+                <select id="categoria" required>
+                  <option value="">Selecione</option>
+                  <option value="Renda Fixa">Renda Fixa</option>
+                  <option value="Renda Variavel/Extra">Renda Variavel/Extra</option>
+                  <option value="Contas">Contas</option>
+                  <option value="Lazer">Lazer</option>
+                  <option value="Investimento">Investimento</option>
+                  <option value="Metas">Metas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Data</label>
+                <input type="date" id="data" required>
+              </div>
+            </div>
+            <div class="form-group" id="goalSelect" style="display:none">
+              <label>Qual meta? <span style="color:var(--gray-400);font-size:12px">(obrigatório)</span></label>
+              <select id="goal_id">
+                <option value="">Selecione a meta</option>
+              </select>
+            </div>
+            <div id="formMsg" class="form-msg"></div>
+            <button type="submit" class="btn-primary">Registrar Transação</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- NOVA META -->
+      <section class="page" id="page-add-goal">
+        <div class="form-card">
+          <h2 class="form-title">Nova Meta</h2>
+          <form id="goalForm" class="form">
+            <div class="form-group">
+              <label>Título da Meta</label>
+              <input type="text" id="titulo" placeholder="Ex: Viagem para Europa" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Valor Objetivo (R$)</label>
+                <input type="number" id="valor_de_objetivo" placeholder="0,00" step="0.01" min="0" required>
+              </div>
+              <div class="form-group">
+                <label>Valor Atual (R$)</label>
+                <input type="number" id="valor_atual" placeholder="0,00" step="0.01" min="0" value="0">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Prazo Final</label>
+              <input type="date" id="prazo_final">
+            </div>
+            <div id="goalFormMsg" class="form-msg"></div>
+            <button type="submit" class="btn-primary">Criar Meta</button>
+          </form>
+        </div>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="form-card">
+          <h2 class="form-title">Configurações</h2>
+          <div class="form-group">
+            <label>Tema</label>
+            <div class="theme-options">
+              <button class="theme-btn" data-theme="light">
+                ☀️ Claro
+              </button>
+              <button class="theme-btn" data-theme="dark">
+                🌙 Escuro
+              </button>
+              <button class="theme-btn" data-theme="system">
+                💻 Dispositivo
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+        </section>
+
+    </main>
+  </div>
+
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
