@@ -70,42 +70,35 @@ npm install
 
 ### 3. Configure o banco de dados
 
-Crie um banco no PostgreSQL e as tabelas necessárias:
+Crie um banco chamado `FinanceApp` no PostgreSQL e rode o script abaixo para criar as tabelas e (opcionalmente) popular com dados de teste:
 
+```sql
 -- Criar tabelas
+CREATE TABLE goals (
+  id SERIAL PRIMARY KEY,
+  titulo VARCHAR,
+  valor_de_objetivo DECIMAL(10,2),
+  valor_atual DECIMAL(10,2),
+  prazo_final DATE
+);
+
 CREATE TABLE transactions (
   id SERIAL PRIMARY KEY,
   descricao VARCHAR,
   valor DECIMAL(10,2),
   tipo VARCHAR,
   categoria VARCHAR,
-  data DATE
-);
-
-CREATE TABLE goals (
-  id SERIAL PRIMARY KEY,
-  titulo VARCHAR,
-  valor_de_objetivo Decimal(10,2),
-  valor_atual DECIMAL(10,2),
-  prazo_final DATE
+  data DATE,
+  goal_id INTEGER REFERENCES goals(id)
 );
 
 -- Inserir dados de teste em transactions
-INSERT INTO transactions (descricao, valor, tipo , categoria, data) VALUES
+INSERT INTO transactions (descricao, valor, tipo, categoria, data) VALUES
 ('Salário', 5000.00, 'income', 'Salário', '2025-06-01'),
 ('Renda Extra', 1500.00, 'income', 'Renda Extra', '2025-06-10'),
 ('Aluguel', 950.00, 'expense', 'Moradia', '2025-06-10'),
 ('Supermercado', 500.00, 'expense', 'Alimentação', '2025-06-07'),
 ('Lazer', 300.00, 'expense', 'Lazer', '2025-06-08');
-
-DELETE FROM transactions;
-ALTER SEQUENCE transactions_id_seq RESTART WITH 1;
-
-DELETE FROM goals;
-ALTER SEQUENCE goals_id_seq RESTART WITH 1;
-
-
-
 
 -- Inserir dados de teste em goals
 INSERT INTO goals (titulo, valor_de_objetivo, valor_atual, prazo_final) VALUES
@@ -117,14 +110,23 @@ SELECT * FROM transactions;
 SELECT * FROM goals;
 ```
 
+Para limpar os dados de teste e reiniciar os IDs, se precisar:
+
+```sql
+DELETE FROM transactions; ALTER SEQUENCE transactions_id_seq RESTART WITH 1;
+DELETE FROM goals; ALTER SEQUENCE goals_id_seq RESTART WITH 1;
+```
+
 ### 4. Configure as variáveis de ambiente
 
 Crie um arquivo `.env` na raiz do projeto:
 
 ```env
-DATABASE_URL=postgresql://usuario:senha@localhost:5432/nome_do_banco
+DATABASE_URL=postgresql://usuario:senha@localhost:5432/FinanceApp
 PORT=8080
 ```
+
+> Substitua `usuario` e `senha` pelas credenciais do seu PostgreSQL local. **Nunca** coloque a senha real aqui no README nem suba o arquivo `.env` para o repositório — ele já está listado no `.gitignore`.
 
 ### 5. Inicie o servidor
 ```bash
@@ -135,7 +137,9 @@ O servidor estará rodando em `http://localhost:8080`.
 
 ### 6. Abra o frontend
 
-Abra o arquivo `index.html` no navegador 
+Abra o arquivo `index.html` no navegador (ou sirva-o com uma extensão como **Live Server**).
+
+> ⚠️ O frontend está configurado para consumir a API em `http://localhost:8080`. Caso mude a porta, atualize a constante `API` em `script.js`.
 
 ---
 
